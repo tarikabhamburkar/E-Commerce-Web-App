@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | ShopEase</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">ShopEase.</h1>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/cart">Cart</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<section class="checkout-section">
+
+    <div class="checkout-box">
+
+        <h2>Checkout</h2>
+
+        <p>Enter your delivery details below.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/checkout">
+
+            <label>Full Name</label>
+            <input type="text"
+                   name="customer_name"
+                   placeholder="Enter your full name"
+                   required>
+
+            <label>Delivery Address</label>
+            <textarea name="address"
+                      placeholder="Enter your complete address"
+                      required></textarea>
+
+            <label>Phone Number</label>
+            <input type="tel"
+                   name="phone"
+                   placeholder="Enter your phone number"
+                   pattern="[0-9]{10}"
+                   maxlength="10"
+                   required>
+
+            <div class="order-summary">
+
+                <h3>Order Summary</h3>
+
+                {% for item in cart_items %}
+
+                    <p>
+                        {{ item.name }} × {{ item.quantity }}
+                        — ₹{{ item.price * item.quantity }}
+                    </p>
+
+                {% endfor %}
+
+                <h3>Total Amount: ₹{{ total }}</h3>
+
+            </div>
+
+            <button type="submit">
+                Place Order
+            </button>
+
+        </form>
+
+        <a href="/cart" class="back-home">
+            ← Back to Cart
+        </a>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

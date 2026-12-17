@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - ShopEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fffdf2;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background-color: #e6c84f;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d6b83f;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        .preview {
+            display: block;
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin: 15px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Product</h1>
+
+    <img src="{{ product.image }}"
+         alt="{{ product.name }}"
+         class="preview">
+
+    <form method="POST">
+
+        <label>Product Name</label>
+        <input type="text"
+               name="name"
+               value="{{ product.name }}"
+               required>
+
+        <label>Product Price (₹)</label>
+        <input type="number"
+               name="price"
+               value="{{ product.price }}"
+               min="0.01"
+               step="0.01"
+               required>
+
+        <label>Product Image URL</label>
+        <input type="url"
+               name="image"
+               value="{{ product.image }}"
+               required>
+
+        <button type="submit">Update Product</button>
+
+    </form>
+
+    <a href="{{ url_for('admin_products') }}" class="back">
+        ← Back to Manage Products
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ShopEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .admin-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .admin-container h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        .order-table th, .order-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        .order-table th {
+            background: #f5e8a8;
+        }
+        .order-table select {
+            padding: 7px;
+        }
+        .update-btn {
+            padding: 8px 12px;
+            background: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    <h1>ShopEase Admin Dashboard</h1>
+
+    <h2>Customer Orders</h2>
+
+    <table class="order-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Update</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.customer_name }}</td>
+                <td>{{ order.phone }}</td>
+                <td>{{ order.address }}</td>
+                <td>₹{{ order.total }}</td>
+
+                <td>
+                    {{ order.status }}
+                </td>
+
+                <td>
+                    <form action="{{ url_for('update_order', order_id=order.id) }}" method="POST">
+                        <select name="status">
+                            {% for status in ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'] %}
+                            <option value="{{ status }}"
+                                {% if order.status == status %}selected{% endif %}>
+                                {{ status }}
+                            </option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit" class="update-btn">
+                            Update
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">No orders available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="{{ url_for('home') }}">Back to Home</a>
+</div>
+
+</body>
+</html>

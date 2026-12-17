@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | ShopEase</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">ShopEase.</h1>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/login">Login</a></li>
+            </ul>
+
+            <a href="/cart" class="cart-link">🛒 Cart</a>
+        </nav>
+    </header>
+
+
+    <!-- Cart Section -->
+    <section class="products">
+
+        <h2>My Shopping Cart</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if cart_items %}
+
+            <div class="cart-items">
+
+                {% for item in cart_items %}
+
+                    <div class="cart-item">
+
+                        <h3>{{ item.name }}</h3>
+
+                        <p>Price: ₹{{ item.price }}</p>
+
+                        <p>Quantity: {{ item.quantity }}</p>
+
+                        <p>
+                            Subtotal:
+                            ₹{{ item.price * item.quantity }}
+                        </p>
+
+                        <a href="{{ url_for('remove_from_cart', product_id=item.id) }}">
+                            <button type="button" class="remove-btn">
+                                Remove
+                            </button>
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="cart-total">
+
+                <h2>Total Amount: ₹{{ total }}</h2>
+
+                <a href="/checkout" class="shop-btn">
+                    Proceed to Checkout
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-cart">
+
+                <h3>Your Cart is Empty!</h3>
+
+                <p>You haven't added any products yet.</p>
+
+                <a href="/" class="shop-btn">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <h3>ShopEase.</h3>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
